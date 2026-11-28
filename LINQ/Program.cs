@@ -10,10 +10,12 @@ class Program
                         where num % 2 == 0
                         select num;
 
-        foreach(int num in nunQuery)
-        {
-            Console.WriteLine(num);
-        }                
-    }
+        // foreach(int num in nunQuery)
+        // {
+        //     Console.WriteLine(num);
+        // }
+        List<int> resul = nunQuery.ToList();
+                                                       
+    }           
         
 }
