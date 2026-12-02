@@ -10,7 +10,7 @@ class Program
         var services = new ServiceCollection();
 
         // Registra a implementação da interface.
-        services.AddScoped<IPagamento, PagamentoPix>();
+        services.AddScoped<IPagamento, PagamentoCartao>();
 
         // Constrói o provedor de dependências.
         var serviceProvider = services.BuildServiceProvider();
