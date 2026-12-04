@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TarefasAPI.Data;
+using TarefasAPI.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +17,13 @@ if(stringConexao is null)
     throw new Exception("A string de conexão não foi definida no appsettings");
 }
 
-builder.Services.AddDbContext<TarefasAPIContext>(option => option.UseNpgsql(stringConexao));
+builder.Services.AddDbContext<TarefasAPIContext>
+(
+    option => option.UseNpgsql(stringConexao)
+);
+
+//Adiçao dos repositórios ID
+builder.Services.AddScoped<CategoriaRepository>();
 
 var app = builder.Build();
 
